@@ -49,7 +49,11 @@ Tests unitaires et fonctionnels : Mise en place de tests automatisés pour s'ass
 
 ### Manipulation des services réseaux
 
+pour le services web utilisant les port 80, on fait une redirection vers les ports 808X. si plus de 10 container, on passes en 8X8X
+
 - Manipuler le DNS pour ajouter en temps réel les URL du type : "http://moncontainer34.ledomaine.ovh". Cela peut poser des problèmes de gestion de la propagation et du cache DNS, il faut donc trouver une autre solution.
+
+-reverse proxy nginx pour redirigé les port 8080 vers le port 80 pour l'utilisateur.
 
 ### FrontEnd (UI/UX)
 - HTML/CSS pour offrir une interface conviviale et ergonomique aux utilisateurs.
