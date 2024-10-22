@@ -1,4 +1,9 @@
 # Welcome to the M1_dockerOnline wiki!
+## Demo du 22 octobre 2024
+
+
+https://github.com/user-attachments/assets/b561751d-2cdb-4925-ba43-0b7feba0862f
+
 
 ## Technologies utilisées
 
@@ -59,21 +64,29 @@ def loginForm(request):
             return HttpResponse('Formulaire invalide, essayez encore.')
 
     form = AuthenticationForm()
-    return render(request, 'login.html', {'form': form})```
+    return render(request, 'login.html', {'form': form})
+```
 
 
 ### Gestion de Docker
 
 - Lancer un conteneur avec plusieurs options (nom, nom de l'image [DockerHub], redirection de ports, commande, volumes, réseau, etc.).
+![Capture d’écran du 2024-10-22 11-44-50](https://github.com/user-attachments/assets/b0983539-52f8-450b-8063-3162fd01710b)
 - Lancer un conteneur à partir d'un Dockerfile, ou à partir d'un Docker Compose.
+![Capture d’écran du 2024-10-22 11-53-24](https://github.com/user-attachments/assets/2037eb1d-0539-4706-aa4f-65fd05cb8771)
+
 - Accéder au terminal du conteneur, fournir un lien web vers le conteneur (Apache ou Nginx, service web, etc.).
-- Arrêter un conteneur, supprimer un conteneur, télécharger une image.
+
 
 ### Interface utilisateur
 
-- Lister les conteneurs lancés ou stoppés, les volumes (uniquement ceux de l'utilisateur).
-- Lancer les actions définies dans la partie gestion de Docker.
-- afficher les ereurs docker en cas de problème de dockerfile/compose ou de mauvais parametres 
+- Lister les conteneurs lancés ou stoppés (uniquement ceux de l'utilisateur).
+- Arrêter/lancer un conteneur, supprimer un conteneur.
+![Capture d’écran du 2024-10-22 11-48-40](https://github.com/user-attachments/assets/90e72aa5-63f8-4b20-b2c4-e37a773aab85)
+- afficher les ereurs docker en cas de problème de dockerfile/compose ou de mauvais parametres et afficher les logs du conteneurs
+![Capture d’écran du 2024-10-22 11-49-17](https://github.com/user-attachments/assets/3ea2c49b-6ccd-4dd5-b9c3-299ed925be89)
+![Capture d’écran du 2024-10-22 11-49-43](https://github.com/user-attachments/assets/efea162e-67d8-486f-8c12-073564e2e329)
+- raccourcis pour acceder au conteneur "http://moncontainer34.ledomaine.ovh"
 
 ### Interface administrateur
 
@@ -94,4 +107,8 @@ pour le services web utilisant les port 80, on fait une redirection vers les por
 - reverse proxy nginx pour redirigé les port 8080 vers le port 80 pour l'utilisateur.
 
 ### FrontEnd (UI/UX)
-- HTML/CSS pour offrir une interface conviviale et ergonomique aux utilisateurs.
+- HTML/CSS/js pour offrir une interface conviviale et ergonomique aux utilisateurs.
+- choix darkmod ou lightmod avec JS adapté a l'ensemble du site 
+
+![1](https://github.com/user-attachments/assets/5c677777-2067-47e4-a94a-67ab25677eb5)
+![2](https://github.com/user-attachments/assets/0fcdd416-737a-4ebd-be20-fb3bee5c6916)
