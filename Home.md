@@ -5,24 +5,62 @@
 - Django, un framework web pour Python
 - Module API Docker SDK pour Python
 - Base de données SQLite
-- Serveur Docker externe (Fedora 40 dans un Proxmox), localhost uniquement (à remplacer par un vrai serveur au moment de la mise en production de l'application)
-- HTML/CSS avec templates Django pour l'interface utilisateur.
+- Serveur Docker externe (Fedora 40 dans un Proxmox)
+- HTML/CSS/JS avec templates Django pour l'interface utilisateur.
 
 ### Pourquoi Django ?
 Django est une technologie moderne, sécurisée et complète, hautement scalable. Il possède des outils intégrés comme l'authentification et le panneau d'administration. De plus, j'ai choisi Django car je souhaitais découvrir ce framework et le projet s'y prête bien.
 
 ## Processus de développement
+Plutôt agile, afin de pouvoir intégrer de nouvelles idées ou des changements d'architecture. Le développement sera local, avec une infrastructure locale (serveur pour Docker, serveur de test pour le déploiement de l'application). Pendant le développement, il y aura des commits réguliers. Une fois l'application utilisable, j'aimerais intégrer les outils CI/CD de GitHub pour la maintenance et la correction de bugs.  
+Tests unitaires et fonctionnels
+Mise en place de tests automatisés pour s'assurer que les différentes fonctionnalités (lancement de conteneurs, gestion des utilisateurs, etc.) fonctionnent comme prévu.  
+Configuration CI/CD
 
-Plutôt agile, afin de pouvoir intégrer de nouvelles idées ou des changements d'architecture. Le développement sera local, avec une infrastructure locale (serveur pour Docker, serveur de test pour le déploiement de l'application). Pendant le développement, il y aura des commits réguliers. Une fois l'application utilisable, j'aimerais intégrer les outils CI/CD de GitHub pour la maintenance et la correction de bugs.
-Tests unitaires et fonctionnels : Mise en place de tests automatisés pour s'assurer que les différentes fonctionnalités (lancement de conteneurs, gestion des utilisateurs, etc.) fonctionnent comme prévu.
+Le fichier de workflow GitHub Actions (.github/workflows/django.yml) est configuré pour exécuter les tests à chaque push ou pull request sur la branche master.
 
+```yml
+name: Django CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 4
+      matrix:
+        python-version: ["3.12"]
+```
 ## Fonctionnalités à implémenter
 
 ### Authentification & comptes
 
-- Utilisation des outils intégrés à Django, stockage en base de données.
-- Session liée à un utilisateur Linux unique (avec plus de ressources matérielles, il faudrait une VM complète liée à chaque utilisateur pour éviter les conflits de noms, de ports, etc., et passer Docker en mode Swarm pour éviter de surcharger un serveur).  Chaque utilisateur aurait alors un contrôle sur ses propres conteneurs et les administrateurs auraient une vue et un contrôle global.
-- Création d'un utilisateur sur le serveur Fedora à chaque nouvel utilisateur.
+- Utilisation des outils intégrés à Django, stockage en base de données. Django permet de facilement gerer et interagire avec les utilisateur, avec des outils predefinie comme: ```user.is_authenticated``` ou ```user.is_superuser``` pour le gestion des fonctionnalité administrateurs. 
+- La gestion de l'authentification (login et register) est egalement integrer a django. exemple avec ma view qui gère le "login"
+```python
+def loginForm(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            password = form.cleaned_data.get('password')
+            user = authenticate(request, username=username, password=password)
+            if user is not None:
+                login(request, user)
+                return redirect('home')  # Redirect to a home page or dashboard
+            else:
+                return HttpResponse('Erreur de connexion, essayez encore.')
+        else:
+            return HttpResponse('Formulaire invalide, essayez encore.')
+
+    form = AuthenticationForm()
+    return render(request, 'login.html', {'form': form})```
+
 
 ### Gestion de Docker
 
