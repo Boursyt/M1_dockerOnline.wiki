@@ -104,8 +104,6 @@ def loginForm(request):
 ![2](https://github.com/user-attachments/assets/3bbed758-1470-42b1-bb84-c4416cd771d9)
 
 
-- reverse proxy nginx pour redirigé les port 8080 vers le port 80 pour l'utilisateur.
-
 ### FrontEnd (UI/UX)
 - HTML/CSS/js pour offrir une interface conviviale et ergonomique aux utilisateurs.
 - choix darkmod ou lightmod avec JS adapté a l'ensemble du site 
