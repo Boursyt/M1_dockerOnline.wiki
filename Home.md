@@ -96,8 +96,8 @@ def loginForm(request):
 
 ### Monitoring serveur
 
-- Monitoring du serveur Docker via le déploiement d'un service Grafana sur le Proxmox.
-
+- Monitoring du serveur Docker via le déploiement d'un service prometheuse et la récupération avec prometheus_api_clientn dans python. Sous forme d'API
+- affichage des résultats avec HTML/css/JS
 ### Infrastructure et manipulation des services réseaux
 #### concepte :
 ![1](https://github.com/user-attachments/assets/76e7da44-d509-44f1-872e-3ce2ca2d3c5e)
