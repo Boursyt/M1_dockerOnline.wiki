@@ -99,9 +99,13 @@ def loginForm(request):
 - Monitoring du serveur Docker via le déploiement d'un service Grafana sur le Proxmox.
 
 ### Infrastructure et manipulation des services réseaux
+#### concepte :
 ![1](https://github.com/user-attachments/assets/76e7da44-d509-44f1-872e-3ce2ca2d3c5e)
 
 ![2](https://github.com/user-attachments/assets/3bbed758-1470-42b1-bb84-c4416cd771d9)
+#### la routage dynamique et automatique entre traefik et docker
+
+https://github.com/user-attachments/assets/8c2b71b4-0022-414d-bb95-3c49219c06de
 
 
 ### FrontEnd (UI/UX)
