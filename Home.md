@@ -98,11 +98,11 @@ def loginForm(request):
 
 - Monitoring du serveur Docker via le déploiement d'un service Grafana sur le Proxmox.
 
-### Manipulation des services réseaux
+### Infrastructure et manipulation des services réseaux
+![1](https://github.com/user-attachments/assets/76e7da44-d509-44f1-872e-3ce2ca2d3c5e)
 
-pour le services web utilisant les port 80, on fait une redirection vers les ports 808X. si plus de 10 container, on passes en 8X8X
+![2](https://github.com/user-attachments/assets/3bbed758-1470-42b1-bb84-c4416cd771d9)
 
-- Manipuler le DNS pour ajouter en temps réel les URL du type : "http://moncontainer34.ledomaine.ovh". Cela peut poser des problèmes de gestion de la propagation et du cache DNS, il faut donc trouver une autre solution.
 
 - reverse proxy nginx pour redirigé les port 8080 vers le port 80 pour l'utilisateur.
 
