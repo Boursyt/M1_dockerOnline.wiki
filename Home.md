@@ -57,7 +57,7 @@ def loginForm(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 login(request, user)
-                return redirect('home')  # Redirect to a home page or dashboard
+                return redirect('home')  
             else:
                 return HttpResponse('Erreur de connexion, essayez encore.')
         else:
