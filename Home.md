@@ -100,10 +100,12 @@ def loginForm(request):
 - affichage des résultats avec HTML/css/JS
 ### Infrastructure et manipulation des services réseaux
 #### concepte :
-![1](https://github.com/user-attachments/assets/76e7da44-d509-44f1-872e-3ce2ca2d3c5e)
+![1](https://github.com/user-attachments/assets/89eccfda-ef8a-4d05-b7e9-3fe724bf8047)
+![2](https://github.com/user-attachments/assets/58160d0b-6063-4580-b124-4a5e097aaf63)
 
-![2](https://github.com/user-attachments/assets/3bbed758-1470-42b1-bb84-c4416cd771d9)
-#### la routage dynamique et automatique entre traefik et docker
+
+#### la routage est dynamique et automatique entre traefik et docker
+
 
 https://github.com/user-attachments/assets/8c2b71b4-0022-414d-bb95-3c49219c06de
 
