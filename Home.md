@@ -13,9 +13,6 @@ https://github.com/user-attachments/assets/b561751d-2cdb-4925-ba43-0b7feba0862f
 - Serveur Docker externe (Fedora 40 dans un Proxmox)
 - HTML/CSS/JS avec templates Django pour l'interface utilisateur.
 
-### Pourquoi Django ?
-Django est une technologie moderne, sécurisée et complète, hautement scalable. Il possède des outils intégrés comme l'authentification et le panneau d'administration. De plus, j'ai choisi Django car je souhaitais découvrir ce framework et le projet s'y prête bien.
-
 ## Processus de développement
 Plutôt agile, afin de pouvoir intégrer de nouvelles idées ou des changements d'architecture. Le développement sera local, avec une infrastructure locale (serveur pour Docker, serveur de test pour le déploiement de l'application). Pendant le développement, il y aura des commits réguliers. Une fois l'application utilisable, j'aimerais intégrer les outils CI/CD de GitHub pour la maintenance et la correction de bugs.  
 Tests unitaires et fonctionnels
